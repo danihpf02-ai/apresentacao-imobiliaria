@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecossistema para imobiliárias · Crédito Real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0d1513;overflow:hidden}
+#palco{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;counter-reset:page}
+#palco>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;opacity:0;pointer-events:none;transition:opacity .35s ease}
+#palco>section.ativo{opacity:1;pointer-events:auto}
+#palco aside{display:none}
+.cmd{position:fixed;bottom:12px;right:16px;font:13px Inter,Arial;color:#7A8582;z-index:9;user-select:none}
+.cmd button{background:none;border:1px solid #33433F;color:#A9B7B2;border-radius:6px;padding:4px 10px;margin-left:6px;cursor:pointer;font:inherit}
+:root {
+  --tinta: #14201E;
+  --areia: #F4F1EA;
+  --papel: #FBFAF6;
+  --texto2: #4D5A57;
+  --apagado: #7A8582;
+  --linha: #DCD8CE;
+  --acento: #B44B22;
+  --acento-claro: #E8875C;
+  --escuro2: #1D2B28;
+  --escuro-texto2: #A9B7B2;
+  --escuro-linha: #33433F;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--tinta); }
+section { padding: 128px 128px 160px; background: var(--areia); counter-increment: page; }
+section.escuro { background: var(--tinta); color: var(--areia); }
+section.papel { background: var(--papel); }
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 500; margin: 0; }
+h1 { font-size: 112px; line-height: 1.0; letter-spacing: -2px; }
+h2 { font-size: 64px; line-height: 1.08; letter-spacing: -1px; }
+h3 { font-size: 32px; line-height: 1.2; font-weight: 500; }
+p { margin: 0; font-size: 28px; line-height: 1.45; }
+.rotulo { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--acento); margin-bottom: 28px; }
+.escuro .rotulo { color: var(--acento-claro); }
+.lead { font-size: 32px; color: var(--texto2); line-height: 1.45; }
+.escuro .lead { color: var(--escuro-texto2); }
+.sec { color: var(--texto2); }
+.escuro .sec { color: var(--escuro-texto2); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; }
+.miudo { font-size: 24px; line-height: 1.4; }
+
+/* rodapé */
+.rodape { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--apagado); }
+.escuro .rodape { color: #6E7E79; }
+.rodape .pg::after { content: counter(page); }
+
+/* assinatura: estágio de cada peça */
+.estagio { display: flex; align-items: center; gap: 12px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--texto2); }
+.escuro .estagio { color: var(--escuro-texto2); }
+.ponto { width: 16px; height: 16px; border-radius: 8px; box-sizing: border-box; }
+.ponto.cheio { background: var(--acento); }
+.escuro .ponto.cheio { background: var(--acento-claro); }
+.ponto.vazio { border: 2px solid var(--texto2); }
+.escuro .ponto.vazio { border: 2px solid var(--escuro-texto2); }
+.ponto.meio { border: 2px solid var(--acento); background: linear-gradient(90deg, #B44B22 50%, #F4F1EA 50%); }
+
+/* layout de peça: texto à esquerda, visual à direita */
+.peca { display: grid; grid-template-columns: 720px 1fr; gap: 96px; height: 792px; }
+.peca .col { display: flex; flex-direction: column; justify-content: center; }
+.peca h2 { margin-bottom: 28px; }
+.passos { display: flex; flex-direction: column; gap: 0; margin-top: 40px; }
+.passo { display: flex; gap: 24px; padding: 20px 0; border-top: 1px solid #DCD8CE; }
+.escuro .passo { border-top: 1px solid #33433F; }
+.passo .n { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--acento); width: 48px; padding-top: 2px; }
+.escuro .passo .n { color: var(--acento-claro); }
+.passo p { font-size: 26px; line-height: 1.4; }
+
+/* telas de produto */
+.tela { background: var(--papel); border: 1px solid #DCD8CE; border-radius: 20px; box-shadow: 0 24px 64px rgba(20,32,30,0.10); overflow: hidden; }
+.celular { width: 420px; height: 792px; background: var(--tinta); border-radius: 56px; padding: 16px; box-sizing: border-box; box-shadow: 0 32px 80px rgba(20,32,30,0.22); }
+.celular .vidro { width: 388px; height: 760px; border-radius: 42px; background: var(--papel); overflow: hidden; display: flex; flex-direction: column; }
+
+/* movimento */
+@keyframes sobe { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes surge { from { opacity: 0; } to { opacity: 1; } }
+.ativo .entra { animation: sobe 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.ativo .aparece { animation: surge 700ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+</style></head><body>
+<div id="palco"><section id="cover" class="escuro capa" data-transition="fade">
+<div style="display:grid; grid-template-columns:900px 1fr; gap:96px; height:792px; align-items:center;">
+<div style="display:flex; flex-direction:column;">
+<p class="rotulo entra" style="--i:0">Proposta para a Crédito Real Bombinhas · dezembro de 2026</p>
+<h1 class="entra" style="--i:1">Do primeiro contato à chave, uma operação só</h1>
+<p class="lead entra" style="--i:2; margin-top:40px; width:800px">Conteúdo, atendimento, leads, corretores e gestão ligados num mesmo sistema, com inteligência artificial onde ela poupa tempo da equipe</p>
+</div>
+<div class="aparece" style="--i:3; display:flex; flex-direction:column; gap:16px;">
+<div style="background:#1D2B28; border:1px solid #33433F; border-radius:16px; padding:24px 28px;"><p class="mono" style="color:#6E7E79">21:47 · Instagram</p><p style="font-size:26px; color:#F4F1EA">Viu o Reels do apartamento e chamou no WhatsApp</p></div>
+<div style="background:#1D2B28; border:1px solid #33433F; border-radius:16px; padding:24px 28px;"><p class="mono" style="color:#6E7E79">21:48 · agente no WhatsApp</p><p style="font-size:26px; color:#F4F1EA">Atendido na hora, perfil e orçamento registrados</p></div>
+<div style="background:#1D2B28; border:1px solid #33433F; border-radius:16px; padding:24px 28px;"><p class="mono" style="color:#6E7E79">21:50 · distribuição</p><p style="font-size:26px; color:#F4F1EA">Enviado ao corretor que captou o imóvel, com o resumo</p></div>
+<div style="background:#F4F1EA; border-radius:16px; padding:24px 28px;"><p class="mono" style="color:#B44B22">Dia seguinte · 10:00</p><p style="font-size:26px; color:#14201E">Visita marcada e lembrete enviado aos dois</p></div>
+</div>
+</div>
+<div class="rodape"><span>Cenário ilustrativo de como o fluxo deve funcionar</span><span class="pg"></span></div>
+<aside>Abrir pelo exemplo da direita: um lead que chega à noite e no dia seguinte já tem visita marcada. É o que a proposta quer tornar normal. Deixar claro que é um cenário ilustrativo do fluxo pretendido, não um caso real.</aside>
+</section>
+<section id="cenario" data-transition="fade">
+<p class="rotulo">O cenário</p>
+<h2 style="width:1300px">Boa parte do dia do corretor vai para tarefas que não vendem</h2>
+<p class="lead" style="margin-top:24px; width:1300px">Os pontos onde uma imobiliária costuma perder tempo e oportunidades, do anúncio à gestão. Queremos confirmar cada um com a equipe de vocês</p>
+<div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:0; margin-top:72px; border-top:2px solid #14201E;">
+<div class="entra" style="--i:0; padding:32px 32px 0 0;"><p class="mono" style="color:#B44B22">01 · Conteúdo</p><h3 style="margin-top:16px">Vídeo bom leva horas</h3><p class="miudo sec" style="margin-top:16px">Gravar, editar e postar sai do tempo de atendimento, e o imóvel fica sem vídeo</p></div>
+<div class="entra" style="--i:1; padding:32px 32px 0 32px; border-left:1px solid #DCD8CE;"><p class="mono" style="color:#B44B22">02 · Contato</p><h3 style="margin-top:16px">Leads espalhados</h3><p class="miudo sec" style="margin-top:16px">Site, redes sociais e WhatsApp chegam por caminhos diferentes, sem um registro único</p></div>
+<div class="entra" style="--i:2; padding:32px 32px 0 32px; border-left:1px solid #DCD8CE;"><p class="mono" style="color:#B44B22">03 · Atendimento</p><h3 style="margin-top:16px">Fora do horário, espera</h3><p class="miudo sec" style="margin-top:16px">Quem chama à noite ou no domingo só é respondido no dia útil seguinte</p></div>
+<div class="entra" style="--i:3; padding:32px 32px 0 32px; border-left:1px solid #DCD8CE;"><p class="mono" style="color:#B44B22">04 · Retorno</p><h3 style="margin-top:16px">Depende da memória</h3><p class="miudo sec" style="margin-top:16px">Quem precisa de retorno, e quando, fica na cabeça de cada corretor</p></div>
+<div class="entra" style="--i:4; padding:32px 0 0 32px; border-left:1px solid #DCD8CE;"><p class="mono" style="color:#B44B22">05 · Gestão</p><h3 style="margin-top:16px">Pouca visibilidade</h3><p class="miudo sec" style="margin-top:16px">Sem números do funil, é difícil saber onde os negócios param</p></div>
+</div>
+<div class="rodape"><span>Ecossistema para imobiliárias</span><span class="pg"></span></div>
+<aside>Estes pontos são desafios comuns do mercado, não números da Crédito Real. Perguntar à equipe quais deles mais pesam hoje: a resposta define a ordem de implantação.</aside>
+</section>
+<section id="proposta" class="papel" data-transition="fade">
+<div style="display:grid; grid-template-columns:600px 1fr; gap:96px; height:792px;">
+<div style="display:flex; flex-direction:column; justify-content:center;">
+<p class="rotulo">Nossa proposta</p>
+<h2>Um ecossistema em vez de ferramentas soltas</h2>
+<p class="lead" style="margin-top:28px">Cada peça resolve um problema do dia a dia. Juntas, elas passam a informação adiante sozinhas: o lead que entra já chega ao corretor certo, com histórico</p>
+</div>
+<div style="display:flex; flex-direction:column; justify-content:center; gap:16px;">
+<div class="entra" style="--i:0; display:grid; grid-template-columns:280px 1fr; align-items:center; background:#F4F1EA; border-radius:16px; padding:28px 32px;"><p class="mono" style="color:#B44B22">Atrair</p><p style="font-size:26px">App de vídeos imobiliários</p></div>
+<div class="entra" style="--i:1; display:grid; grid-template-columns:280px 1fr; align-items:center; background:#F4F1EA; border-radius:16px; padding:28px 32px;"><p class="mono" style="color:#B44B22">Captar e qualificar</p><p style="font-size:26px">Leads de todos os canais num lugar, qualificação com IA, distribuição aos corretores</p></div>
+<div class="entra" style="--i:2; display:grid; grid-template-columns:280px 1fr; align-items:center; background:#F4F1EA; border-radius:16px; padding:28px 32px;"><p class="mono" style="color:#B44B22">Atender</p><p style="font-size:26px">Agente de IA no WhatsApp, follow-up, imóveis atualizados por mensagem</p></div>
+<div class="entra" style="--i:3; display:grid; grid-template-columns:280px 1fr; align-items:center; background:#F4F1EA; border-radius:16px; padding:28px 32px;"><p class="mono" style="color:#B44B22">Relacionar</p><p style="font-size:26px">Pós-venda, datas especiais, reativação da carteira, calculadora de valorização</p></div>
+<div class="entra" style="--i:4; display:grid; grid-template-columns:280px 1fr; align-items:center; background:#14201E; border-radius:16px; padding:28px 32px;"><p class="mono" style="color:#E8875C">Gerir</p><p style="font-size:26px; color:#F4F1EA">Painel de gestão sobre uma base única: CRM próprio ou o CRM que a imobiliária já usa</p></div>
+</div>
+</div>
+<div class="rodape"><span>Ecossistema para imobiliárias</span><span class="pg"></span></div>
+<aside>A base de tudo é um registro único de clientes e imóveis. Podemos oferecer um CRM próprio ou nos ligar ao CRM que a imobiliária usar; a escolha depende do caminho da Crédito Real ao sair da rede.</aside>
+</section>
+<section id="leitura" class="escuro" data-transition="fade">
+<p class="rotulo">Antes de seguir</p>
+<h2 style="width:1400px">Cada peça mostra em que estágio está, sem maquiagem</h2>
+<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:32px; margin-top:96px;">
+<div class="entra" style="--i:0; border-top:2px solid #E8875C; padding-top:32px;">
+<div class="estagio"><div class="ponto cheio"></div><span>Em teste</span></div>
+<h3 style="margin-top:24px; color:#F4F1EA">App de vídeos imobiliários</h3>
+<p class="miudo sec" style="margin-top:16px">Em desenvolvimento, com testes em vídeos reais de imóveis</p>
+</div>
+<div class="entra" style="--i:1; border-top:2px solid #E8875C; padding-top:32px;">
+<div class="estagio"><div class="ponto cheio"></div><span>Protótipo</span></div>
+<h3 style="margin-top:24px; color:#F4F1EA">Calculadora de valorização</h3>
+<p class="miudo sec" style="margin-top:16px">Versão funcional de exemplo, com simulação e relatório em PDF</p>
+</div>
+<div class="entra" style="--i:2; border-top:2px solid #33433F; padding-top:32px;">
+<div class="estagio"><div class="ponto vazio"></div><span>Planejado</span></div>
+<h3 style="margin-top:24px; color:#F4F1EA">Todas as outras peças</h3>
+<p class="miudo sec" style="margin-top:16px">Desenhadas, ainda não construídas. O que depende de integração aparece indicado</p>
+</div>
+</div>
+<div class="rodape"><span>Ecossistema para imobiliárias</span><span class="pg"></span></div>
+<aside>Ser transparente aqui dá credibilidade ao resto. Nenhuma peça planejada deve ser apresentada como pronta.</aside>
+</section>
+<section id="video" data-transition="fade">
+<div class="peca">
+<div class="col">
+<p class="rotulo">Atrair · audiovisual</p>
+<h2>O app diz o que gravar e devolve o Reels pronto</h2>
+<div class="estagio" style="margin-top:8px"><div class="ponto cheio"></div><span>Em teste</span></div>
+<div class="passos">
+<div class="passo"><span class="n">01</span><p>O corretor manda fotos ou um vídeo simples</p></div>
+<div class="passo"><span class="n">02</span><p>O app indica os takes e o movimento de câmera</p></div>
+<div class="passo"><span class="n">03</span><p>O corretor grava no celular, como indicado</p></div>
+<div class="passo"><span class="n">04</span><p>O app monta com música, transições e legenda</p></div>
+</div>
+</div>
+<div style="display:flex; justify-content:center; align-items:center;">
+<div class="celular aparece" style="--i:2">
+<div class="vidro">
+<div style="padding:40px 28px 16px;"><p class="mono" style="font-size:24px; color:#7A8582">Casa · 4 suítes</p><h3 style="margin-top:8px; font-size:32px">Takes para gravar</h3></div>
+<div style="padding:0 28px; display:flex; flex-direction:column; gap:12px;">
+<div style="border:1px solid #DCD8CE; border-radius:14px; padding:16px 20px;"><p class="mono" style="font-size:24px; color:#7A8582">1 · feito</p><p style="font-size:24px; line-height:1.3">Fachada, andando para a esquerda</p></div>
+<div style="border:1px solid #DCD8CE; border-radius:14px; padding:16px 20px;"><p class="mono" style="font-size:24px; color:#7A8582">2 · feito</p><p style="font-size:24px; line-height:1.3">Sala, recuando devagar</p></div>
+<div style="border:2px solid #B44B22; border-radius:14px; padding:16px 20px; background:#F4F1EA;"><p class="mono" style="font-size:24px; color:#B44B22">3 · agora</p><p style="font-size:24px; line-height:1.3">Cozinha, recuando no mesmo ritmo do take 2</p></div>
+<div style="border:1px solid #DCD8CE; border-radius:14px; padding:16px 20px;"><p class="mono" style="font-size:24px; color:#7A8582">4</p><p style="font-size:24px; line-height:1.3">Suíte, avançando até a janela</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="rodape"><span>Postagem automática nas redes: planejado</span><span class="pg"></span></div>
+<aside>A ideia central: os takes são pedidos com o movimento de câmera certo para que as transições fiquem naturais. O app está em desenvolvimento e em teste; a postagem automática nas redes ainda é plano. A tela é uma ilustração do fluxo.</aside>
+</section>
+<section id="captacao" class="papel" data-transition="fade">
+<p class="rotulo">Captar · leads e qualificação</p>
+<h2 style="width:1400px">Todo lead entra pelo mesmo lugar e sai com uma nota</h2>
+<div class="estagio" style="margin-top:24px"><div class="ponto vazio"></div><span>Planejado</span></div>
+<div style="display:grid; grid-template-columns:360px 64px 640px 64px 1fr; align-items:center; margin-top:64px;">
+<div style="display:flex; flex-direction:column; gap:16px;">
+<div class="entra" style="--i:0; background:#F4F1EA; border-radius:14px; padding:24px 28px;"><p style="font-size:28px">Site</p><p class="miudo sec">formulários e contato</p></div>
+<div class="entra" style="--i:1; background:#F4F1EA; border-radius:14px; padding:24px 28px;"><p style="font-size:28px">Redes sociais</p><p class="miudo sec">Instagram e outras</p></div>
+<div class="entra" style="--i:2; background:#F4F1EA; border-radius:14px; padding:24px 28px;"><p style="font-size:28px">WhatsApp</p><p class="miudo sec">captação direta</p></div>
+</div>
+<p style="font-size:40px; color:#B44B22; text-align:center">→</p>
+<div class="tela aparece" style="--i:3; padding:32px 36px;">
+<p class="mono" style="color:#7A8582">Conversa de qualificação</p>
+<div style="display:grid; grid-template-columns:220px 1fr; row-gap:14px; margin-top:20px;">
+<p class="miudo sec">Finalidade</p><p class="miudo">Morar ou investir</p>
+<p class="miudo sec">Valor</p><p class="miudo">Faixa de orçamento</p>
+<p class="miudo sec">Pagamento</p><p class="miudo">À vista ou financiado</p>
+<p class="miudo sec">Prazo</p><p class="miudo">Quando quer comprar</p>
+<p class="miudo sec">Região</p><p class="miudo">Bairros de interesse</p>
+</div>
+</div>
+<p style="font-size:40px; color:#B44B22; text-align:center">→</p>
+<div style="display:flex; flex-direction:column; gap:16px;">
+<div class="entra" style="--i:4; background:#14201E; border-radius:14px; padding:24px 28px;"><p class="mono" style="color:#E8875C">Quente</p><p style="font-size:26px; color:#F4F1EA">vai ao corretor</p></div>
+<div class="entra" style="--i:5; border:1px solid #DCD8CE; border-radius:14px; padding:24px 28px;"><p class="mono" style="color:#7A8582">Frio</p><p style="font-size:26px">entra em nutrição</p></div>
+</div>
+</div>
+<div class="rodape"><span>Sem duplicar o mesmo cliente entre canais</span><span class="pg"></span></div>
+<aside>A IA conversa com o lead para entender finalidade, valor, forma de pagamento, prazo e região, e calcula uma nota. Os critérios da nota serão definidos junto com a equipe. Integração com cada canal precisa ser validada na implantação.</aside>
+</section>
+<section id="distribuicao" data-transition="fade">
+<div class="peca">
+<div class="col">
+<p class="rotulo">Captar · distribuição</p>
+<h2>O lead vai para quem conhece o imóvel</h2>
+<div class="estagio" style="margin-top:8px"><div class="ponto vazio"></div><span>Planejado</span></div>
+<p class="lead" style="margin-top:36px">Quem captou o imóvel recebe o contato com o resumo da conversa. Sem captador, entra o rodízio. Ninguém fica sem resposta porque um corretor estava ocupado</p>
+</div>
+<div style="display:flex; flex-direction:column; justify-content:center; gap:0;">
+<div class="entra" style="--i:0; background:#14201E; border-radius:16px; padding:28px 32px;"><p class="mono" style="color:#E8875C">Lead qualificado</p><p style="font-size:28px; color:#F4F1EA">Interesse no imóvel identificado na conversa</p></div>
+<div style="height:48px; border-left:2px solid #B44B22; margin-left:48px;"></div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+<div class="entra" style="--i:1; background:#FBFAF6; border:1px solid #DCD8CE; border-radius:16px; padding:28px 32px;"><p class="mono" style="color:#B44B22">Tem captador</p><p style="font-size:26px">Vai direto para ele, com o resumo</p></div>
+<div class="entra" style="--i:2; background:#FBFAF6; border:1px solid #DCD8CE; border-radius:16px; padding:28px 32px;"><p class="mono" style="color:#B44B22">Sem captador</p><p style="font-size:26px">Rodízio entre os corretores</p></div>
+</div>
+<div style="height:48px; border-left:2px solid #B44B22; margin-left:48px;"></div>
+<div class="entra" style="--i:3; border:2px dashed #B44B22; border-radius:16px; padding:28px 32px;"><p class="mono" style="color:#B44B22">Sem resposta no prazo</p><p style="font-size:26px">Passa para o próximo corretor. O prazo é definido pela imobiliária</p></div>
+</div>
+</div>
+<div class="rodape"><span>Ecossistema para imobiliárias</span><span class="pg"></span></div>
+<aside>As regras de distribuição (prazo de resposta, ordem do rodízio, exceções) são da imobiliária. Nós automatizamos o que ela decidir.</aside>
+</section>
+<section id="followup" class="papel" data-transition="fade">
+<p class="rotulo">Atender · follow-up</p>
+<h2 style="width:1400px">Quem pediu retorno recebe retorno, no dia certo</h2>
+<div class="estagio" style="margin-top:24px"><div class="ponto vazio"></div><span>Planejado</span></div>
+<p class="lead" style="margin-top:32px; width:1300px">O sistema sabe quem precisa de retorno, quando e sobre qual imóvel. Pode lembrar o corretor ou enviar a mensagem sozinho</p>
+<div style="position:relative; height:300px; margin-top:72px;">
+<div style="position:absolute; left:0; top:44px; width:1664px; height:2px; background:#DCD8CE;"></div>
+<div class="entra" style="--i:0; position:absolute; left:0; top:0; width:340px;"><div style="width:24px; height:24px; border-radius:12px; background:#14201E; margin-top:34px;"></div><p class="mono" style="margin-top:28px">Dia 0</p><p class="miudo sec" style="margin-top:8px">Primeiro atendimento</p></div>
+<div class="entra" style="--i:1; position:absolute; left:330px; top:0; width:340px;"><div style="width:24px; height:24px; border-radius:12px; background:#B44B22; margin-top:34px;"></div><p class="mono" style="margin-top:28px">Dia 1</p><p class="miudo sec" style="margin-top:8px">Mensagem com o imóvel que ele pediu</p></div>
+<div class="entra" style="--i:2; position:absolute; left:660px; top:0; width:340px;"><div style="width:24px; height:24px; border-radius:12px; background:#B44B22; margin-top:34px;"></div><p class="mono" style="margin-top:28px">Dia 3</p><p class="miudo sec" style="margin-top:8px">Opções parecidas ou novidade</p></div>
+<div class="entra" style="--i:3; position:absolute; left:990px; top:0; width:340px;"><div style="width:24px; height:24px; border-radius:12px; background:#B44B22; margin-top:34px;"></div><p class="mono" style="margin-top:28px">Dia 7</p><p class="miudo sec" style="margin-top:8px">Convite para visita</p></div>
+<div class="entra" style="--i:4; position:absolute; left:1320px; top:0; width:340px;"><div style="width:24px; height:24px; border-radius:12px; background:#B44B22; margin-top:34px;"></div><p class="mono" style="margin-top:28px">Dia 15</p><p class="miudo sec" style="margin-top:8px">Retomada ou fim da cadência</p></div>
+</div>
+<div class="rodape"><span>Cadência inicial sugerida, ajustada com a equipe</span><span class="pg"></span></div>
+<aside>A cadência de 1, 3, 7 e 15 dias é um ponto de partida, não uma regra fechada. O conteúdo de cada mensagem e quem envia (o corretor ou o sistema) são decididos com a imobiliária.</aside>
+</section>
+<section id="agente" class="escuro" data-transition="fade">
+<p class="rotulo">Atender · agente de IA no WhatsApp</p>
+<h2 style="width:1400px">Um atendente que não dorme e um assistente para a equipe</h2>
+<div class="estagio" style="margin-top:24px"><div class="ponto vazio"></div><span>Planejado</span></div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:64px;">
+<div class="entra" style="--i:0; background:#1D2B28; border:1px solid #33433F; border-radius:20px; padding:40px;">
+<p class="mono" style="color:#E8875C">Para o cliente · 24 horas</p>
+<div style="background:#F4F1EA; border-radius:16px 16px 16px 4px; padding:20px 24px; margin-top:28px; width:520px;"><p style="font-size:26px; line-height:1.35">Tem casa com piscina perto da praia? Dá para ver no sábado?</p></div>
+<p class="miudo sec" style="margin-top:28px">Responde no tom de voz da imobiliária, conhece os imóveis da carteira, marca visitas nos horários livres do corretor e passa a conversa para ele quando é a hora</p>
+</div>
+<div class="entra" style="--i:1; background:#1D2B28; border:1px solid #33433F; border-radius:20px; padding:40px;">
+<p class="mono" style="color:#E8875C">Para a equipe · interno</p>
+<div style="background:#F4F1EA; border-radius:16px 16px 16px 4px; padding:20px 24px; margin-top:28px; width:520px;"><p style="font-size:26px; line-height:1.35">Qual é a regra de comissão em venda dividida?</p></div>
+<p class="miudo sec" style="margin-top:28px">Corretores perguntam e a IA responde com base nos contratos, regras e imóveis da casa, mostrando de onde tirou a resposta</p>
+</div>
+</div>
+<div class="rodape"><span>Conversas ilustrativas</span><span class="pg"></span></div>
+<aside>Externo: atendimento fora do horário sem perder o lead, com passagem para o corretor. Interno: um assistente que responde com base nos documentos da imobiliária. Os dois dependem de acesso aos documentos e à agenda dos corretores, a validar na implantação.</aside>
+</section>
+<section id="atualizacao" data-transition="fade">
+<div class="peca">
+<div class="col">
+<p class="rotulo">Atender · imóveis pelo WhatsApp</p>
+<h2>Mudou o preço, manda mensagem</h2>
+<div class="estagio" style="margin-top:8px"><div class="ponto meio"></div><span>Planejado · depende de integração</span></div>
+<p class="lead" style="margin-top:36px">O corretor manda o novo valor, fotos ou a disponibilidade. A IA identifica o imóvel, confirma com ele e atualiza o cadastro, sem abrir sistema</p>
+<p class="miudo sec" style="margin-top:28px">Exige integração com o site e o CRM usados pela imobiliária</p>
+</div>
+<div style="display:flex; justify-content:center; align-items:center;">
+<div class="celular aparece" style="--i:1">
+<div class="vidro" style="background:#F4F1EA; padding:40px 24px; box-sizing:border-box; gap:16px;">
+<p class="mono" style="color:#7A8582; text-align:center">Assistente de imóveis</p>
+<div style="background:#14201E; border-radius:16px 16px 4px 16px; padding:16px 20px; margin-left:60px;"><p style="font-size:24px; line-height:1.35; color:#F4F1EA">O apto 302 baixou para R$ 1,25 mi</p></div>
+<div style="background:#FBFAF6; border:1px solid #DCD8CE; border-radius:16px 16px 16px 4px; padding:16px 20px; margin-right:40px;"><p style="font-size:24px; line-height:1.35">Achei o apto 302 do Edifício Exemplo, hoje a R$ 1,32 mi. Atualizo para R$ 1,25 mi?</p></div>
+<div style="background:#14201E; border-radius:16px 16px 4px 16px; padding:16px 20px; margin-left:200px;"><p style="font-size:24px; color:#F4F1EA">Sim</p></div>
+<div style="background:#FBFAF6; border:1px solid #DCD8CE; border-radius:16px 16px 16px 4px; padding:16px 20px; margin-right:40px;"><p style="font-size:24px; line-height:1.35">Atualizado no site e no CRM</p></div>
+</div>
+</div>
+</div>
+</div>
+<div class="rodape"><span>Conversa ilustrativa</span><span class="pg"></span></div>
+<aside>A confirmação antes de mudar é proposital: evita atualizar o imóvel errado. Para funcionar, precisamos de acesso ao cadastro de imóveis do site e do CRM; com o site novo da Crédito Real, isso entra no projeto desde o início.</aside>
+</section>
+<section id="relacionamento" class="papel" data-transition="fade">
+<p class="rotulo">Relacionar · pós-venda e carteira</p>
+<h2 style="width:1400px">A venda termina, o relacionamento continua</h2>
+<div class="estagio" style="margin-top:24px"><div class="ponto vazio"></div><span>Planejado</span></div>
+<div style="display:grid; grid-template-columns:860px 1fr; gap:32px; margin-top:56px;">
+<div class="entra" style="--i:0; background:#14201E; border-radius:20px; padding:40px;">
+<p class="mono" style="color:#E8875C">Datas especiais</p>
+<p style="font-size:28px; color:#F4F1EA; margin-top:16px">Aniversário do cliente, da compra e datas da família ficam salvos. No dia, o corretor que vendeu recebe um lembrete e envia uma mensagem pessoal, do próprio WhatsApp</p>
+<div style="background:#F4F1EA; border-radius:14px; padding:20px 24px; margin-top:28px;"><p class="mono" style="color:#B44B22">Lembrete ilustrativo</p><p style="font-size:24px; line-height:1.35; margin-top:6px">Hoje faz 1 ano que a família Souza comprou a casa. Que tal mandar uma mensagem?</p></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:32px;">
+<div class="entra" style="--i:1; border-top:2px solid #14201E; padding-top:24px;"><h3>Alerta de lançamentos</h3><p class="miudo sec" style="margin-top:12px">Quem mostrou interesse é avisado quando entra um produto no perfil dele</p></div>
+<div class="entra" style="--i:2; border-top:2px solid #14201E; padding-top:24px;"><h3>Proprietários informados</h3><p class="miudo sec" style="margin-top:12px">O dono do imóvel recebe notícias de visitas e retornos sem precisar ligar</p></div>
+<div class="entra" style="--i:3; border-top:2px solid #14201E; padding-top:24px;"><h3>Carteira reativada</h3><p class="miudo sec" style="margin-top:12px">Clientes antigos voltam a receber contato com motivo, não por sorteio</p></div>
+</div>
+</div>
+<div class="rodape"><span>Ecossistema para imobiliárias</span><span class="pg"></span></div>
+<aside>O aniversário da compra é uma boa hora para pedir indicação ou mostrar quanto o imóvel valorizou, o que conecta com a calculadora. A mensagem sai do WhatsApp do corretor, com a voz dele.</aside>
+</section>
+<section id="painel" data-transition="fade">
+<div style="display:grid; grid-template-columns:520px 1fr; gap:80px; height:792px;">
+<div style="display:flex; flex-direction:column; justify-content:center;">
+<p class="rotulo">Gerir · painel de gestão</p>
+<h2>O funil inteiro numa tela</h2>
+<div class="estagio" style="margin-top:24px"><div class="ponto vazio"></div><span>Planejado</span></div>
+<p class="lead" style="margin-top:32px">Leads por origem, tempo de resposta, visitas e produtividade por corretor. Sobre um CRM próprio ou ligado ao CRM que a imobiliária já usa</p>
+</div>
+<div class="tela aparece" style="--i:1; padding:40px; display:flex; flex-direction:column; gap:28px; align-self:center;">
+<div style="display:flex; justify-content:space-between;"><p style="font-size:28px; font-weight:500">Novembro</p><p class="mono" style="color:#7A8582">Tela ilustrativa · números fictícios</p></div>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-top:1px solid #DCD8CE; border-bottom:1px solid #DCD8CE;">
+<div style="padding:24px 0;"><p class="miudo sec">Leads novos</p><p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; font-variant-numeric:tabular-nums">142</p></div>
+<div style="padding:24px 0 24px 28px; border-left:1px solid #DCD8CE;"><p class="miudo sec">Primeira resposta</p><p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; font-variant-numeric:tabular-nums">4 min</p></div>
+<div style="padding:24px 0 24px 28px; border-left:1px solid #DCD8CE;"><p class="miudo sec">Visitas marcadas</p><p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; color:#B44B22; font-variant-numeric:tabular-nums">31</p></div>
+</div>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:48px;">
+<div>
+<p class="miudo sec">Leads por origem</p>
+<div style="display:grid; grid-template-columns:150px 1fr 60px; align-items:center; row-gap:16px; margin-top:16px;">
+<p class="miudo">WhatsApp</p><div style="height:12px; width:100%; background:#B44B22; border-radius:6px;"></div><p class="mono" style="text-align:right">64</p>
+<p class="miudo">Redes</p><div style="height:12px; width:72%; background:#14201E; border-radius:6px;"></div><p class="mono" style="text-align:right">46</p>
+<p class="miudo">Site</p><div style="height:12px; width:50%; background:#14201E; border-radius:6px;"></div><p class="mono" style="text-align:right">32</p>
+</div>
+</div>
+<div>
+<p class="miudo sec">Funil do mês</p>
+<div style="display:grid; grid-template-columns:200px 1fr 60px; align-items:center; row-gap:16px; margin-top:16px;">
+<p class="miudo">Qualificados</p><div style="height:12px; width:100%; background:#14201E; border-radius:6px;"></div><p class="mono" style="text-align:right">58</p>
+<p class="miudo">Visitas</p><div style="height:12px; width:53%; background:#14201E; border-radius:6px;"></div><p class="mono" style="text-align:right">31</p>
+<p class="miudo">Propostas</p><div style="height:12px; width:16%; background:#B44B22; border-radius:6px;"></div><p class="mono" style="text-align:right">9</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="rodape"><span>Ecossistema para imobiliárias</span><span class="pg"></span></div>
+<aside>A tela é ilustrativa e os números são fictícios, só para mostrar o tipo de informação. Os indicadores finais são escolhidos com a gestão da Crédito Real.</aside>
+</section>
+<section id="calculadora" class="papel" data-transition="fade">
+<div style="display:grid; grid-template-columns:640px 1fr; gap:80px; height:792px;">
+<div style="display:flex; flex-direction:column; justify-content:center;">
+<p class="rotulo">Relacionar · calculadora de valorização</p>
+<h2>Uma conversa sobre investimento, com números na mesa</h2>
+<div class="estagio" style="margin-top:24px"><div class="ponto cheio"></div><span>Protótipo</span></div>
+<p class="miudo" style="margin-top:32px">Imóvel na planta ou pronto, três cenários de valorização, inflação, aluguel ou temporada, impostos e custos, comparação com o CDI. O resultado sai em PDF para o cliente levar</p>
+<div style="border-left:4px solid #B44B22; padding:8px 0 8px 24px; margin-top:36px;"><p class="miudo">As projeções são estimativas a partir de dados de mercado e de premissas escolhidas. Não são garantia de retorno</p></div>
+</div>
+<div class="tela aparece" style="--i:1; padding:40px; align-self:center;">
+<div style="display:flex; justify-content:space-between;"><p style="font-size:28px; font-weight:500">Valor do imóvel em 10 anos</p><p class="mono" style="color:#7A8582">índice, início = 100</p></div>
+<div style="position:relative; width:860px; height:420px; margin-top:32px;">
+<svg aria-label="Três curvas de valorização em 10 anos, com premissas de 8, 11 e 15 por cento ao ano" width="760" height="380" viewBox="0 0 760 380" style="position:absolute; left:0; top:20px;">
+<line x1="0" y1="380" x2="760" y2="380" stroke="#DCD8CE" stroke-width="2"/>
+<line x1="0" y1="190" x2="760" y2="190" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="4 6"/>
+<polyline points="0,380 76,370 152,360 228,349 304,337 380,324 456,310 532,295 608,279 684,261 760,242" fill="none" stroke="#7A8582" stroke-width="3"/>
+<polyline points="0,380 76,367 152,352 228,336 304,318 380,299 456,277 532,252 608,225 684,195 760,162" fill="none" stroke="#B44B22" stroke-width="5"/>
+<polyline points="0,380 76,362 152,342 228,318 304,291 380,260 456,224 532,183 608,135 684,81 760,18" fill="none" stroke="#14201E" stroke-width="3"/>
+</svg>
+<p class="mono" style="position:absolute; left:772px; top:24px; width:88px;">15%</p>
+<p class="mono" style="position:absolute; left:772px; top:166px; width:88px; color:#B44B22">11%</p>
+<p class="mono" style="position:absolute; left:772px; top:246px; width:88px; color:#7A8582">8%</p>
+</div>
+<p class="mono" style="color:#7A8582; margin-top:24px">Premissas de exemplo do protótipo, ao ano. Cenário base em destaque</p>
+</div>
+</div>
+<div class="rodape"><span>Ecossistema para imobiliárias</span><span class="pg"></span></div>
+<aside>A calculadora já existe como protótipo, com um exemplo de Bombinhas. Os percentuais são premissas que o corretor ajusta, não previsões. Reforçar sempre: é estimativa, não garantia.</aside>
+</section>
+<section id="jornada" class="escuro" data-transition="fade">
+<p class="rotulo">Como tudo trabalha junto</p>
+<h2 style="width:1400px">Uma venda passando por todo o ecossistema</h2>
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; margin-top:64px;">
+<div class="entra" style="--i:0; border-top:2px solid #E8875C; padding-top:20px;"><p class="mono" style="color:#E8875C">1 · App de vídeos</p><p style="font-size:26px; margin-top:10px">O Reels do imóvel chega ao público</p></div>
+<div class="entra" style="--i:1; border-top:2px solid #E8875C; padding-top:20px;"><p class="mono" style="color:#E8875C">2 · Agente 24 h</p><p style="font-size:26px; margin-top:10px">O interessado chama no WhatsApp e é atendido</p></div>
+<div class="entra" style="--i:2; border-top:2px solid #E8875C; padding-top:20px;"><p class="mono" style="color:#E8875C">3 · Qualificação</p><p style="font-size:26px; margin-top:10px">Perfil e orçamento viram uma nota</p></div>
+<div class="entra" style="--i:3; border-top:2px solid #E8875C; padding-top:20px;"><p class="mono" style="color:#E8875C">4 · Distribuição</p><p style="font-size:26px; margin-top:10px">O captador recebe o lead com o resumo</p></div>
+<div class="entra" style="--i:4; border-top:2px solid #E8875C; padding-top:20px; margin-top:40px;"><p class="mono" style="color:#E8875C">5 · Agendamento</p><p style="font-size:26px; margin-top:10px">A visita é marcada e lembrada</p></div>
+<div class="entra" style="--i:5; border-top:2px solid #E8875C; padding-top:20px; margin-top:40px;"><p class="mono" style="color:#E8875C">6 · Follow-up</p><p style="font-size:26px; margin-top:10px">Depois da visita, ninguém fica sem retorno</p></div>
+<div class="entra" style="--i:6; border-top:2px solid #E8875C; padding-top:20px; margin-top:40px;"><p class="mono" style="color:#E8875C">7 · Calculadora</p><p style="font-size:26px; margin-top:10px">A decisão de compra ganha uma simulação em PDF</p></div>
+<div class="entra" style="--i:7; border-top:2px solid #E8875C; padding-top:20px; margin-top:40px;"><p class="mono" style="color:#E8875C">8 · Pós-venda</p><p style="font-size:26px; margin-top:10px">Datas especiais mantêm o cliente por perto</p></div>
+</div>
+<div class="entra" style="--i:8; background:#1D2B28; border:1px solid #33433F; border-radius:16px; padding:24px 32px; margin-top:56px; display:flex; justify-content:space-between; align-items:center;"><p style="font-size:26px; color:#F4F1EA">Cada passo fica registrado na mesma base e aparece no painel de gestão</p><p class="mono" style="color:#A9B7B2">CRM próprio ou integrado</p></div>
+<div class="rodape"><span>Percurso ilustrativo</span><span class="pg"></span></div>
+<aside>Este é o argumento principal: o valor está na passagem de informação entre as peças. Cada uma ajuda sozinha, mas o ganho maior aparece quando o lead não se perde entre uma etapa e outra.</aside>
+</section>
+<section id="resultado" data-transition="fade">
+<p class="rotulo">O que esperamos mudar</p>
+<h2 style="width:1400px">Menos tarefa repetida, mais tempo com cliente</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px; margin-top:64px;">
+<div class="entra" style="--i:0;"><h3>Para o corretor</h3><p class="miudo sec" style="margin-top:16px">Recebe leads já qualificados, grava vídeo com roteiro pronto e não precisa lembrar de cada retorno</p></div>
+<div class="entra" style="--i:1;"><h3>Para a gestão</h3><p class="miudo sec" style="margin-top:16px">Vê onde os negócios param, quanto tempo a equipe leva para responder e de onde vêm os clientes</p></div>
+<div class="entra" style="--i:2;"><h3>Para o cliente</h3><p class="miudo sec" style="margin-top:16px">É atendido a qualquer hora, recebe retorno no prazo e informação clara para decidir</p></div>
+</div>
+<div class="entra" style="--i:3; background:#FBFAF6; border:1px solid #DCD8CE; border-radius:20px; padding:36px 40px; margin-top:64px; display:grid; grid-template-columns:520px 1fr; gap:48px; align-items:center;">
+<p style="font-size:28px; font-weight:500">Como vamos provar</p>
+<p class="miudo sec">Antes de ligar cada peça, medimos o ponto de partida: tempo da primeira resposta, leads sem retorno e visitas por lead. Depois comparamos com os mesmos números</p>
+</div>
+<div class="rodape"><span>Ecossistema para imobiliárias</span><span class="pg"></span></div>
+<aside>Não prometemos percentuais. Propomos medir antes e depois na própria Crédito Real, para que o resultado seja dela e verificável.</aside>
+</section>
+<section id="comecar" class="papel" data-transition="fade">
+<p class="rotulo">Como começamos</p>
+<h2 style="width:1400px">Em fases, pelo que mais pesa hoje</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; margin-top:56px;">
+<div class="entra" style="--i:0; background:#14201E; border-radius:20px; padding:36px;"><p class="mono" style="color:#E8875C">Fase 1 · atendimento</p><p style="font-size:26px; line-height:1.5; color:#F4F1EA; margin-top:20px">Leads num lugar só<br>Qualificação e distribuição<br>Agente no WhatsApp<br>Agendamento e follow-up<br>Datas especiais<br>App de vídeos</p></div>
+<div class="entra" style="--i:1; background:#F4F1EA; border-radius:20px; padding:36px;"><p class="mono" style="color:#B44B22">Fase 2 · presença</p><p style="font-size:26px; line-height:1.5; margin-top:20px">Site com vitrine<br>Imóveis atualizados pelo WhatsApp<br>Alerta de lançamentos<br>Proprietários informados<br>Calculadora de valorização</p></div>
+<div class="entra" style="--i:2; background:#F4F1EA; border-radius:20px; padding:36px;"><p class="mono" style="color:#B44B22">Fase 3 · inteligência</p><p style="font-size:26px; line-height:1.5; margin-top:20px">Painel de gestão completo<br>Assistente interno da equipe</p></div>
+</div>
+<div class="entra" style="--i:3; display:grid; grid-template-columns:420px 1fr; gap:48px; margin-top:48px; border-top:1px solid #DCD8CE; padding-top:32px;">
+<p style="font-size:28px; font-weight:500">O que precisamos de vocês</p>
+<p class="miudo sec">Acesso aos canais de atendimento, as regras de distribuição, o tom de voz da imobiliária e a escolha entre CRM próprio ou integrado</p>
+</div>
+<div class="rodape"><span>Ordem sugerida, a fechar juntos</span><span class="pg"></span></div>
+<aside>A ordem das fases é uma sugestão e muda conforme o que a equipe disser que mais pesa. O painel começa simples já na fase 1, com os dados que a fase 1 produz, e cresce depois.</aside>
+</section>
+<section id="visao" class="escuro">
+<div style="display:flex; flex-direction:column; justify-content:center; height:792px;">
+<p class="rotulo entra" style="--i:0">Nossa visão</p>
+<h1 class="entra" style="--i:1; width:1500px">A tecnologia cuida do repetitivo, o corretor cuida das pessoas</h1>
+<p class="lead entra" style="--i:2; margin-top:48px; width:1200px">Queremos construir com a Crédito Real Bombinhas a estrutura completa de uma imobiliária moderna, peça por peça, medindo cada passo</p>
+</div>
+<div class="rodape"><span>Obrigado</span><span class="pg"></span></div>
+<aside>Fechar abrindo a conversa: quais desafios do slide do cenário pesam mais para eles, e por onde querem começar.</aside>
+</section>
+</div>
+<div class="cmd"><span id="n"></span><button id="ant" aria-label="Anterior">‹</button><button id="prox" aria-label="Próximo">›</button><button id="tela" aria-label="Tela cheia">⛶</button></div>
+<script>
+const p=document.getElementById('palco'),ss=[...p.children];let i=0;
+function enc(){const k=Math.min(innerWidth/1920,innerHeight/1080);p.style.transform=`scale(${k}) translate(-50%,-50%)`;p.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`;}
+function ir(j){i=Math.max(0,Math.min(ss.length-1,j));ss.forEach((s,k)=>s.classList.toggle('ativo',k===i));document.getElementById('n').textContent=(i+1)+' / '+ss.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',enc);enc();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))ir(i+1);if(['ArrowLeft','PageUp','Backspace'].includes(e.key))ir(i-1);if(e.key==='Home')ir(0);if(e.key==='End')ir(ss.length-1);});
+document.getElementById('ant').onclick=()=>ir(i-1);document.getElementById('prox').onclick=()=>ir(i+1);
+document.getElementById('tela').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)ir(d<0?i+1:i-1);x0=null;});
+p.addEventListener('click',e=>{if(e.target.closest('a,button'))return;ir(e.clientX>innerWidth/2?i+1:i-1);});
+ir((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
